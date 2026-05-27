@@ -23,7 +23,6 @@
 
         <?php 
             
-            ini_set('display_errors', '1');
             include 'server_connection.php'; 
             $con = OpenCon();
 
@@ -51,16 +50,17 @@
                     
                     
                     }
-                    $sql = "INSERT INTO purchase_history(name, email, address, city, postalcode, cardname, card, exp_date, cvv, purchase_string) VALUES ('$name', '$email', '$address', '$city', '$postalcode', '$cardname','$card','$exp_date','$cvv','$purchase_string')";
+                    $stmt = mysqli_prepare($con, "INSERT INTO purchase_history(name, email, address, city, postalcode, cardname, card, exp_date, cvv, purchase_string) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    mysqli_stmt_bind_param($stmt, "ssssssssss", $name, $email, $address, $city, $postalcode, $cardname, $card, $exp_date, $cvv, $purchase_string);
                     
-                    if(mysqli_query($con, $sql)){
+                    if(mysqli_stmt_execute($stmt)){
                         echo "<p> </p>";
                     } else{
-                        echo "ERROR: Could not able to execute $sql. " . mysqli_error($con);
+                        echo "ERROR: Could not able to execute statement. " . mysqli_error($con);
                     }
                 } 
                 if(session_status()===PHP_SESSION_ACTIVE){
-                    session_destroy();
+                    unset($_SESSION['cart']);
                 }
                 CloseCon($con);
 

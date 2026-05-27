@@ -25,8 +25,10 @@
                     // SELECT corresponding description, image, price from mysql
                     include 'server_connection.php';
                     $conn = OpenCon();
-                    $sql = "SELECT * FROM soapinfo WHERE name = '$name'";
-                    $result = mysqli_query($conn, $sql);
+                    $stmt = mysqli_prepare($conn, "SELECT * FROM soapinfo WHERE name = ?");
+                    mysqli_stmt_bind_param($stmt, "s", $name);
+                    mysqli_stmt_execute($stmt);
+                    $result = mysqli_stmt_get_result($stmt);
                     if(mysqli_num_rows($result) > 0){
                         $row = mysqli_fetch_assoc($result);
                         $namec = $row['name'];
