@@ -1,108 +1,109 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: 'Amiri';
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-  } 
-  
-section{
-    padding: 5% 10%;
-  }
-  
-/* contact FAQ */
+/* our story */
 
-.creator-img{
-  padding: 0 10vw;
-  font-size: 30px;
-  margin-bottom: 40px;
-  font-weight: 500;
-  text-align: center;
-  color: black;
-  text-transform: capitalize;
+.about-hero{ padding-top: 28px; }
+.about-photo{
+    position: relative;
+    min-height: 460px;
+    border-radius: 36px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+.about-photo img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.about-card{
+    position: relative;
+    margin: 24px;
+    max-width: 620px;
+    padding: 32px 36px;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-h1{
-  padding: 0 10vw;
-  font-size: 30px;
-  margin-bottom: 40px;
-  font-weight: 500;
-  text-align: center;
-  color: black;
-  text-transform: capitalize;
+.story{
+    padding-top: 96px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+}
+.story-lead{ flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
+.lead{ font-family: var(--serif); font-size: 30px; line-height: 1.3; }
+.story-body{ flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; padding-top: 34px; }
+.story-body p{ font-size: 17px; line-height: 1.7; color: var(--body); }
 
+.values{ padding-top: 104px; display: flex; flex-direction: column; gap: 32px; }
+.values-head{ display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.values-head p{ font-size: 17px; line-height: 1.6; color: var(--muted); }
+.values ul{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+.values li{ padding: 26px; display: flex; flex-direction: column; gap: 12px; border-radius: 26px; }
+.values h3{ font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.values li p{ font-size: 15px; line-height: 1.6; color: var(--muted); }
+.value-icon{
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    background: var(--sage-soft);
+    color: var(--moss);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.image img{
-    margin-top: 60px;
-    height: 300px;
-    width: 300px;
-    border-radius: 50%;
+.image{ padding-top: 104px; display: flex; flex-direction: column; gap: 12px; }
+.creators{
+    list-style: none;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
 }
-
-.shop-btn {
-    /* background: #345c07; pink background 
-    border: none; remove default border 
-    color: white; white text 
-    font-size: 20px; large font size 
-    padding: 15px 25px;  add some space around the text 
-    border-radius: 10px; round corners 
-    box-shadow: 3px 8px 2px rgba(210, 215, 211); */
-    margin-top: 1%;
-    display: inline-block;
-    background: #345c07;
-    border: none; 
-    border-radius: 6px;
-    padding: 10px 20px;
-    box-sizing: border-box;
-    text-decoration: none;
-    color: #fff;
-    box-shadow: 3px 8px 2px rgba(210, 215, 211);
-}
-
-.shop-btn:hover {
-    background: #223b05; /* darker pink on hover */
-}
-
-.shop-btn:active {
-    transform: scale(0.95); /* slightly shrink on click */
-}
-
-.picture {
-    /* Set the width and height of the image */
-    width: 300px;
-    height: 200px;
-    /* Apply an animation to the image */
-    animation: fade-in 3s ease-in-out;
-  }
-  
-  /* Define a keyframes rule for fade-in animation */
-  @keyframes fade-in {
-    /* Start with opacity 0 (invisible) */
-    0% {
-      opacity: 0;
-    }
-    /* End with opacity 1 (visible) */
-    100% {
-      opacity: 1;
-    }
-  }
-  /*Floating Back-To-Top Button*/
-  #myBtn {
-    position: fixed;
-    bottom: 20px;
-    float: right;
-    right: 18.5%;
-    left: 95.25%;
-    max-width: 30px;
-    width: 100%;
+.creators li{ position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--tile); }
+.creators .picture{ width: 100%; height: 100%; object-fit: cover; }
+.creators span{
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: var(--serif);
     font-size: 18px;
-    border-color: rgba(85, 85, 85, 0.2);
-    background-color:#81918a;
-    padding: .5px;
-    border-radius: 25px;
-    }
-/*On Hover Color Change*/
-#myBtn:hover {
-    background-color: #3A4E31;
+}
+
+.about-cta{ padding-top: 104px; }
+.cta-panel{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 48px;
+    border-radius: 40px;
+    background: var(--moss);
+    color: #fff;
+}
+.cta-panel > div:first-child{ display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.cta-panel .label{ color: #CFE0C9; }
+.cta-panel p{ font-size: 15px; line-height: 1.6; color: #DCE6D8; }
+.cta-btns{ display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-pollen{ background: var(--pollen); color: var(--ink); }
+.btn-pollen:hover{ background: #F1C964; color: var(--ink); }
+
+@media (max-width: 720px){
+    .about-hero{ padding-top: 16px; }
+    .about-photo{ min-height: 340px; border-radius: 28px; }
+    .about-card{ margin: 12px; padding: 20px; }
+    .about-card .display{ font-size: 30px; }
+    .story, .values, .image, .about-cta{ padding-top: 56px; }
+    .lead{ font-size: 22px; }
+    .story-body{ padding-top: 0; }
+    .creators{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .creators span{ font-size: 15px; padding: 6px 12px; }
+    .cta-panel{ padding: 28px 22px; border-radius: 30px; }
 }

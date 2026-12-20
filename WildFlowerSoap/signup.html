@@ -1,109 +1,69 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f0f0f0;
-}
-
-/* Style the container */
-.container {
-  display: flex;
-  height: 100vh;
-}
-
-/* Style the left section */
-.left {
-  flex: 1;
-  background-image: url("images/signupsoap.jpg");
-  background-size: cover;
-}
-
-/* Style the right section */
-.right {
-  flex: 1;
-  padding: 40px;
-}
-
-/* Style the sign up form */
-.form {
-  max-width: 400px;
-  margin: auto;
-}
-
-/* Style the input fields */
-input[type=text], input[type=email], input[type=tel], input[type=password] {
-  width: 100%;
-  padding: 15px;
-  margin: 5px 0 22px 0;
-  border: none;
-  background: #f1f1f1;
-}
-
-/* When the inputs get focus, do something */
-input[type=text]:focus, input[type=email]:focus, input[type=tel]:focus, input[type=password]:focus {
-    background-color: #ddd;
-    outline: none;
-}
-
-/* Style the submit button */
-.btn {
-    background-color: #81918a;
-    color: white;
-    padding: 16px 20px;
-    border: none;
-    cursor: pointer;
-    width: 100%;
-    border-radius: 30px;
-}
-
-/* Add a hover effect for buttons */
-.btn:hover {
-    opacity:.8
-}
-a{
-    text-decoration: none;
-    color:#81918a;
-}
-</style>
+    <title>Sign up · Wildflower Soap</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="authstyle.css">
 </head>
 <body>
 
-<div class="container">
-<div class="left"></div>
-<div class="right">
-<form action="/action_page.php" method="post" class="form">
-<h1><b>Sign Up</b></h1>
-<p><i>Fill in the details to create an account.</i></p>
-<hr>
+<main class="auth">
+    <div class="auth-photo">
+        <img src="images/signupsoap.jpg" alt="Stacked soap bars tied with string among fresh mint">
+        <blockquote class="glass">
+            <p>Made by hand in small batches, with plant oils and botanicals.</p>
+            <span class="label moss">Wildflower Soap · since 2019</span>
+        </blockquote>
+    </div>
 
-<label for="email"><b>Email</b></label>
-<input type="email" placeholder="Enter Email" name="email" id="email" required>
+    <div class="auth-side">
+        <a href="home.php" class="wordmark" aria-label="Wildflower Soap home"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="petals"><circle cx="12" cy="6.4" r="4.3"></circle><circle cx="17.33" cy="10.27" r="4.3"></circle><circle cx="15.29" cy="16.53" r="4.3"></circle><circle cx="8.71" cy="16.53" r="4.3"></circle><circle cx="6.67" cy="10.27" r="4.3"></circle></g><circle cx="12" cy="12" r="3" class="pollen"></circle></svg><span>Wildflower<em> soap</em></span></a>
+        <form action="/action_page.php" method="post" class="form">
+            <span class="label">Join us</span>
+            <h1 class="display">Sign up</h1>
+            <p class="auth-sub">Fill in the details to create an account.</p>
 
-<label for="phone"><b>Phone Number</b></label>
-<input type="tel" placeholder="Enter Phone Number" name="phone" id="phone" required>
+            <div class="field-row">
+                <div class="field">
+                    <label for="firstname">First name</label>
+                    <input type="text" name="firstname" id="firstname" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                    <label for="lastname">Last name</label>
+                    <input type="text" name="lastname" id="lastname" autocomplete="family-name" required>
+                </div>
+            </div>
 
-<label for="username"><b>Username</b></label>
-<input type="text" placeholder="Enter Username" name="username" id="username" required>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" autocomplete="email" required>
+            </div>
 
-<label for="firstname"><b>First Name</b></label>
-<input type="text" placeholder="Enter Full Name" name="fullname" id="fullname" required>
+            <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" name="phone" id="phone" autocomplete="tel" required>
+            </div>
 
-<label for="lastname"><b>Last Name</b></label>
-<input type="text" placeholder="Enter Full Name" name="fullname" id="fullname" required>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" autocomplete="username" required>
+            </div>
 
-<label for="password"><b>Password</b></label>
-<input type="password" placeholder="Enter Password" name="password" id="password" required>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" autocomplete="new-password" required>
+            </div>
 
-<button type="submit" class="btn">Sign Up</button>
-</form>
-<p><b>Already have an account?<a href="login.html"><i>Log In</i></a></b></p>
-</div>
-</div>
+            <button type="submit" class="btn btn-primary btn-full">Create account <i class='bx bx-right-arrow-alt'></i></button>
+            <p class="auth-other">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
+        <a href="shop.php" class="auth-back"><i class='bx bx-left-arrow-alt'></i> Back to the shop</a>
+    </div>
+</main>
 
 </body>
 </html>

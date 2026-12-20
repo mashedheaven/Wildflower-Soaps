@@ -1,60 +1,64 @@
-/* footer-section */
-footer{
-    background-color: #3A4E31;
-    padding: 1% 10%;
+/* Footer */
+
+.site-footer{
+    margin-top: 120px;
+    background: var(--moss-dk);
+    color: #E7ECE3;
 }
 
 .footer-info{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, auto));
-    gap: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    padding-top: 72px;
+    padding-bottom: 40px;
 }
 
-.first-info img{
-    max-width: 100px;
-    height: auto;
+.first-info{
+    flex: 1 1 320px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
+.first-info .wordmark{ font-size: 26px; }
+.first-info p{ font-size: 15px; line-height: 1.6; color: #C9D3C4; }
+.first-info a{ color: #C9D3C4; }
 
-.footer-info h4{
-    color: white;
-    font-size: 16px;
+.footer-col{
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.footer-col h4{
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 400;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    color: #A9B8A4;
 }
-
-.second-info p a,
-.third-info p a{
-    color: rgb(190, 190, 190);
+.footer-col a{
+    color: #E7ECE3;
     font-size: 15px;
-    font-weight: 400;
-    line-height: 1.5;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all .42s;
     text-decoration: none;
 }
-
-.first-info p,
-.forth-info p{
-    color: rgb(190, 190, 190);
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.5;
-    margin-bottom: 10px;
-}
-
-.second-info p a:hover,
-.third-info p a:hover {
-    color: green;
-}
+.footer-col a:hover{ color: var(--pollen); }
 
 .end-text{
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    padding-bottom: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: #A9B8A4;
 }
-.end-text p{
-    color: black;
-    font-size: 15px;
-    font-weight: 100;
-    text-transform: capitalize;
+
+@media (max-width: 720px){
+    .site-footer{ margin-top: 72px; }
+    .footer-info{ padding-top: 48px; gap: 32px; }
 }
