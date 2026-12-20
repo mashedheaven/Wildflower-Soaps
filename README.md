@@ -10,7 +10,8 @@ Wildflower-Soaps is a custom-built e-commerce web application for botanical, han
 - **Checkout Process**: Review items and proceed to checkout.
 - **User Authentication**: Login and signup pages for customers and administration.
 - **Client Showcase**: View client information dynamically sourced from the database.
-- **Responsive Design**: Built with modern CSS to provide a seamless shopping experience.
+- **Promo Code**: The banner's `rizzler` code takes 10% off in the bag, at checkout and on the order confirmation.
+- **Responsive Design**: Sage-and-moss look with frosted glass panels. On phones the site switches to a bottom tab bar, a full-screen menu, and sticky "add to bag" and "checkout" bars.
 
 ## Tech Stack
 
@@ -51,7 +52,11 @@ Wildflower-Soaps is a custom-built e-commerce web application for botanical, han
   - `cart-page.php` - The user's shopping cart.
   - `checkoutpage.php` - The checkout and order placement page.
   - `login.php`, `signup.html` - User authentication forms and logic.
-  - `header.inc`, `footer.inc` - Reusable layout components.
+  - `template-product.php` - One soap, with quantity and "add to bag".
+  - `checkout-confirmation.php`, `confirmation.php` - Order and enquiry confirmations.
+  - `head.inc`, `header.inc`, `footer.inc` - Reusable layout components (fonts and shared styles, banner and header with the phone menu, footer with the phone tab bar).
+  - `soap_helpers.php` - Shared helpers: escaping, prices, the bag totals and the soap card.
   - `server_connection.php` - Centralized MySQL database connection setup.
-  - `*.css` - Various stylesheets handling the application's look and feel.
+  - `base.css` - Colour tokens, type, buttons, form fields and the soap card used on every page.
+  - `*.css` - One stylesheet per page on top of `base.css`.
   - `images/` - Directory storing static assets and product photos.

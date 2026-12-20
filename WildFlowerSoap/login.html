@@ -1,81 +1,48 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<style>
-* {
-  box-sizing: border-box;
-  border-radius: 30px;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f0f0f0;
-}
-
-/* Style the container */
-.container {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  padding: 16px;
-  background-color: white;
-  
-  width:400px;
-}
-
-/* Style the input fields */
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 15px;
-  margin: 5px 0 22px 0;
-  border: none;
-  background: #f1f1f1;
-}
-
-/* When the inputs get focus, do something */
-input[type=text]:focus, input[type=password]:focus {
-  background-color: #ddd;
-  outline: none;
-}
-
-/* Style the submit button */
-.btn {
-  background-color: #4CAF50;
-  color: white;
-  padding: 16px 20px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-}
-
-/* Add a hover effect for buttons */
-.btn:hover {
-    opacity: .8
-}
-a{
-    text-decoration: none;
-    color:#81918a;
-}
-</style>
+    <title>Log in · Wildflower Soap</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="authstyle.css">
 </head>
 <body>
 
-<form action="/login.php" method="post">
-<div class="container">
-<h1>Welcome.</h1>
-<p>Sign in to access your account.</p>
-<hr>
+<main class="auth">
+    <div class="auth-photo">
+        <img src="images/herohome.jpg" alt="Soap bars with dried rosebuds on a small dish">
+        <blockquote class="glass">
+            <p>Soap should be a source of joy, relaxation and wellness.</p>
+            <span class="label moss">The Wildflower makers</span>
+        </blockquote>
+    </div>
 
-<label for="username"><b>Username</b></label>
-<input type="text" placeholder="Username" name="username" id="username" required>
+    <div class="auth-side">
+        <a href="home.php" class="wordmark" aria-label="Wildflower Soap home"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="petals"><circle cx="12" cy="6.4" r="4.3"></circle><circle cx="17.33" cy="10.27" r="4.3"></circle><circle cx="15.29" cy="16.53" r="4.3"></circle><circle cx="8.71" cy="16.53" r="4.3"></circle><circle cx="6.67" cy="10.27" r="4.3"></circle></g><circle cx="12" cy="12" r="3" class="pollen"></circle></svg><span>Wildflower<em> soap</em></span></a>
+        <form action="/login.php" method="post" class="container">
+            <span class="label">Welcome back</span>
+            <h1 class="display">Log in</h1>
+            <p class="auth-sub">Sign in to access your account.</p>
 
-<label for="password"><b>Password</b></label>
-<input type="password" placeholder="Password" name="password" id="password" required>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" autocomplete="username" required>
+            </div>
 
-<button type="submit" class="btn">Login</button>
-<p>New here?<a href="signup.html"><b>Sign up here</b></a></p>
-</div>
-</form>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Log in <i class='bx bx-right-arrow-alt'></i></button>
+            <p class="auth-other">New here? <a href="signup.html">Create an account</a></p>
+        </form>
+        <a href="shop.php" class="auth-back"><i class='bx bx-left-arrow-alt'></i> Back to the shop</a>
+    </div>
+</main>
 
 </body>
 </html>
